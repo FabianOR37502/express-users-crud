@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Usuarios - API Express</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Gestor de Usuarios API</h1>
+            <p>Interfaz web para probar el servidor Express con CRUD completo</p>
+        </div>
+
+        <!-- Sección de Bienvenida -->
+        <div class="card">
+            <h2>📊 Estado del Servidor</h2>
+            <button class="btn" onclick="testServer()">Probar Conexión</button>
+            <div id="serverStatus"></div>
+        </div>
+
+        <!-- Sección para Obtener Usuarios -->
+        <div class="card">
+            <h2>👥 Obtener Usuarios</h2>
+            <div class="form-row">
+                <button class="btn" onclick="getAllUsers()">Obtener Todos los Usuarios</button>
+                <div class="form-group">
+                    <input type="number" id="getUserId" placeholder="ID del usuario a buscar">
+                </div>
+                <button class="btn" onclick="getUserById()">Buscar por ID</button>
+            </div>
+            <div id="usersList"></div>
+        </div>
+
+        <!-- Sección para Crear Usuario -->
+        <div class="card">
+            <h2>➕ Crear Nuevo Usuario</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <input type="text" id="newUserName" placeholder="Nombre">
+                </div>
+                <div class="form-group">
+                    <input type="number" id="newUserAge" placeholder="Edad">
+                </div>
+                <div class="form-group">
+                    <input type="email" id="newUserEmail" placeholder="Correo electrónico">
+                </div>
+            </div>
+            <button class="btn btn-success" onclick="createUser()">Crear Usuario</button>
+        </div>
+
+        <!-- Sección para Actualizar Usuario -->
+        <div class="card">
+            <h2>✏️ Actualizar Usuario</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <input type="number" id="updateUserId" placeholder="ID del usuario">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="updateUserName" placeholder="Nuevo nombre">
+                </div>
+                <div class="form-group">
+                    <input type="number" id="updateUserAge" placeholder="Nueva edad">
+                </div>
+                <div class="form-group">
+                    <input type="email" id="updateUserEmail" placeholder="Nuevo correo">
+                </div>
+            </div>
+            <button class="btn" onclick="updateUser()">Actualizar Usuario</button>
+        </div>
+
+        <!-- Sección para Eliminar Usuario -->
+        <div class="card">
+            <h2>🗑️ Eliminar Usuario</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <input type="number" id="deleteUserId" placeholder="ID del usuario a eliminar">
+                </div>
+                <button class="btn btn-danger" onclick="deleteUser()">Eliminar Usuario</button>
+            </div>
+        </div>
+
+        <!-- Área de Respuesta -->
+        <div class="card">
+            <h2>📋 Respuesta del Servidor</h2>
+            <div id="responseArea" class="response-area">
+                Las respuestas del servidor aparecerán aquí...
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
